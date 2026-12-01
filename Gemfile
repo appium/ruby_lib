@@ -15,7 +15,7 @@
 source 'https://rubygems.org'
 gemspec
 
-gem 'hashdiff', '~> 1.2.0'
+gem 'hashdiff', '~> 1.3.0'
 gem 'minitest', '~> 5.0'
 gem 'minitest-reporters', '~> 1.1'
 gem 'pry'
