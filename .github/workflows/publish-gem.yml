@@ -84,7 +84,7 @@ jobs:
           name: release-gem
           path: pkg
       - name: Authenticate with RubyGems Trusted Publishing
-        uses: rubygems/configure-rubygems-credentials@17e51a8c9fcf6d5f709e04cc612fd105f9273170
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f
       - name: Publish the verified gem
         env:
           GEM_PATH_TO_PUBLISH: pkg/${{ needs.verify.outputs.gem_filename }}
