@@ -107,3 +107,7 @@ This repository has examples for running tests in parallel. Read [ios_tests](htt
 
 Review and merge the Release Please PR to publish. See [RELEASING.md](RELEASING.md)
 for one-time Trusted Publishing setup and recovery instructions.
+
+## License
+
+[Apache-2.0](LICENSE)
