@@ -115,6 +115,24 @@ class RegressionTest < Minitest::Test
     assert_equal({ value: 1 }, target.command({ value: 1 }))
   end
 
+  def test_capabilities_key_accepts_app_outside_local_machine
+    %w(bs://0123456789abcdef /path/on/the/server/demo.apk).each do |app|
+      driver = Appium::Driver.new({ capabilities: { 'platformName' => 'Android', 'appium:automationName' => 'UiAutomator2',
+                                                    'appium:app' => app },
+                                    appium_lib: { debug: false } })
+
+      assert_equal app, driver.caps.as_json['appium:app']
+    end
+  end
+
+  def test_absolute_app_path_reads_capabilities_key
+    url = 'https://example.com/demo.apk'
+
+    assert_equal url, Appium::Driver.absolute_app_path({ capabilities: { app: url } })
+    assert_equal url, Appium::Driver.absolute_app_path({ 'capabilities' => { 'appium:app' => url } })
+    assert_equal url, Appium::Driver.absolute_app_path({ caps: { app: url }, capabilities: { app: 'ignored.apk' } })
+  end
+
   class RecordingCore
     attr_reader :http_client
 

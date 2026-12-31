@@ -434,7 +434,8 @@ module Appium
     def self.absolute_app_path(opts)
       raise ArgumentError, 'opts must be a hash' unless opts.is_a? Hash
 
-      caps = opts[:caps] || opts['caps'] || {}
+      # Appium::Driver.new accepts the capabilities under both names
+      caps = opts[:caps] || opts['caps'] || opts[:capabilities] || opts['capabilities'] || {}
       app_path = get_cap(caps, 'app')
       raise ArgumentError, 'absolute_app_path invoked and app is not set!' if app_path.nil? || app_path.empty?
       # Sauce storage API. http://saucelabs.com/docs/rest#storage
