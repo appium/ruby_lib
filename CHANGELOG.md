@@ -32,6 +32,13 @@ This library requires `appium_lib_core >= 14.0.0, < 15.0`.
 See the [core 14 migration notes](https://github.com/appium/ruby_lib_core/blob/v14.0.0/CHANGELOG.md)
 for changes affecting direct core API usage.
 
+## [17.0.1](https://github.com/appium/ruby_lib/compare/v17.0.0...v17.0.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* accept a remote app when the options use the capabilities key ([#1164](https://github.com/appium/ruby_lib/issues/1164)) ([2546fea](https://github.com/appium/ruby_lib/commit/2546feabb95e9d4368b959b19cfbac43c2f6ae31))
+
 ## [17.0.0](https://github.com/appium/ruby_lib/compare/v16.5.1...v17.0.0) (2026-11-21)
 
 
